@@ -1,0 +1,6 @@
+{
+  "name": "BuildDoc Verification System",
+  "description": "Construction document control platform with instant QR code verification, drawing version tracking, mobile field scanner, approval workflows, and software tier comparison.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

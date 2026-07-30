@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: #F7F8FC;
+    color: #1F2937;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+  }
+
+  code, kbd, samp, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Page dimensions & Print Styling Rules */
+.paper-a4 {
+  width: 210mm;
+  min-height: 297mm;
+}
+
+.paper-letter {
+  width: 8.5in;
+  min-height: 11in;
+}
+
+.paper-legal {
+  width: 8.5in;
+  min-height: 14in;
+}
+
+.paper-landscape {
+  width: 297mm;
+  min-height: 210mm;
+}
+
+.margin-standard {
+  padding: 15mm;
+}
+
+.margin-narrow {
+  padding: 8mm;
+}
+
+.margin-wide {
+  padding: 25mm;
+}
+
+/* Page Break Visual Guide Lines in Screen Preview */
+.page-break-guide {
+  position: relative;
+}
+
+.page-break-guide::after {
+  content: 'PAGE BREAK';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 2px dashed #94a3b8;
+  font-size: 9px;
+  font-family: monospace;
+  font-weight: bold;
+  color: #64748b;
+  text-align: right;
+  padding-right: 8px;
+  pointer-events: none;
+}
+
+/* Print Media Overrides */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide navigation, toolbars, sidebars, buttons */
+  nav, header, footer, 
+  .print-hide, 
+  .print\:hidden,
+  button, 
+  input[type="file"],
+  .no-print {
+    display: none !important;
+  }
+
+  /* Unconstrain print container */
+  #printable-sheet, 
+  #printable-sticker, 
+  .printable-document {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  td, th {
+    padding: 4px 6px !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  h1, h2, h3, h4 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+}
+
+/* Custom scrollbar styling for compact desktop layouts */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
